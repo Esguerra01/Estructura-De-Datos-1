@@ -1,0 +1,124 @@
+using System;
+
+// Clase que representa cada nodo de producto
+public class NodoProducto
+{
+    public int Codigo;
+    public string Nombre;
+    public decimal Precio;
+    public int Cantidad;
+    public NodoProducto Siguiente;
+
+    public NodoProducto(int codigo, string nombre, decimal precio, int cantidad)
+    {
+        Codigo = codigo;
+        Nombre = nombre;
+        Precio = precio;
+        Cantidad = cantidad;
+        Siguiente = null;
+    }
+}
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        // 1. Crear cinco productos (nodos)
+        NodoProducto nodo1 = new NodoProducto(101, "Teclado", 45000m, 5);
+        NodoProducto nodo2 = new NodoProducto(102, "Mouse", 25000m, 10);
+        NodoProducto nodo3 = new NodoProducto(103, "Monitor", 550000m, 3);
+        NodoProducto nodo4 = new NodoProducto(104, "Audifonos", 85000m, 7);
+        NodoProducto nodo5 = new NodoProducto(105, "Impresora", 420000m, 2);
+
+        // 2. Enlazar los nodos
+        nodo1.Siguiente = nodo2;
+        nodo2.Siguiente = nodo3;
+        nodo3.Siguiente = nodo4;
+        nodo4.Siguiente = nodo5;
+
+        // 3. Crear la cabeza de la lista
+        NodoProducto cabeza = nodo1;
+
+        // Variables para los calculos
+        NodoProducto actual = cabeza;
+        decimal totalInventario = 0;
+        NodoProducto productoMayor = cabeza;
+        int contador = 0;
+
+        Console.WriteLine("==================================");
+        Console.WriteLine("       INVENTARIO DE PRODUCTOS");
+        Console.WriteLine("==================================");
+
+        // 4. Recorrer los nodos con while
+        while (actual != null)
+        {
+            Console.WriteLine("\nCodigo: " + actual.Codigo);
+            Console.WriteLine("Nombre: " + actual.Nombre);
+            Console.WriteLine("Precio: $" + actual.Precio);
+            Console.WriteLine("Cantidad: " + actual.Cantidad);
+
+            // 5. Calcular el valor del inventario
+            totalInventario += actual.Precio * actual.Cantidad;
+
+            // 6. Buscar el producto con mayor precio
+            if (actual.Precio > productoMayor.Precio)
+            {
+                productoMayor = actual;
+            }
+
+            contador++;
+
+            // Avanzar al siguiente nodo
+            actual = actual.Siguiente;
+        }
+
+        Console.WriteLine("\n==================================");
+        Console.WriteLine("       RESUMEN DEL INVENTARIO");
+        Console.WriteLine("==================================");
+
+        Console.WriteLine("Cantidad de productos: " + contador);
+        Console.WriteLine("Valor total del inventario: $" + totalInventario);
+
+        Console.WriteLine("\nProducto con mayor precio:");
+        Console.WriteLine("Nombre: " + productoMayor.Nombre);
+        Console.WriteLine("Codigo: " + productoMayor.Codigo);
+        Console.WriteLine("Precio: $" + productoMayor.Precio);
+
+        // 7. Agregar un sexto producto
+        NodoProducto nodo6 = new NodoProducto(106, "Portatil", 2500000m, 4);
+
+        // Enlazar el sexto nodo sin modificar los anteriores
+        nodo5.Siguiente = nodo6;
+
+        // 8. Recorrer nuevamente la lista
+        Console.WriteLine("\n==================================");
+        Console.WriteLine(" INVENTARIO DESPUES DE AGREGAR EL SEXTO");
+        Console.WriteLine("==================================");
+
+        actual = cabeza;
+        contador = 0;
+        totalInventario = 0;
+
+        while (actual != null)
+        {
+            Console.WriteLine(
+                actual.Codigo + " - " +
+                actual.Nombre + " - $" +
+                actual.Precio + " - Cantidad: " +
+                actual.Cantidad
+            );
+
+            totalInventario += actual.Precio * actual.Cantidad;
+            contador++;
+
+            actual = actual.Siguiente;
+        }
+
+        Console.WriteLine("\nCantidad actual de productos: " + contador);
+        Console.WriteLine("Nuevo valor total del inventario: $" + totalInventario);
+
+        Console.WriteLine("\n==================================");
+        Console.WriteLine("       FIN DEL PROGRAMA");
+        Console.WriteLine("==================================");
+    }
+}
